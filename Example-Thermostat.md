@@ -175,4 +175,5 @@ on({id: "0_userdata.0.home", change: "any"}, (obj) => {
 });
 ```
 Tip 1. Change bshb adapter log level to debug  so that you can see that something is happening. Controller should confirm request with 204.
+
 Tip 2. Configure the profile in the Bosch Smart Home App and then read out the values.
