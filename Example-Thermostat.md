@@ -91,4 +91,88 @@ on({id: "0_userdata.0.home", change: "any"}, (obj) => {
 
 You can test this by changing the value in ioBrokers object view.
 
+Okay so far so good. The next step is to actually change the value. We don't have to change that much. We define a variable "schedule" in which we store the configuration of our thermostat depending on the value "home". Then we only set the value schedule of our room climate control and we are done. 
 
+For the sake of clarity, I have removed everything except Monday in the example.
+
+```TypeScript
+function getAwaySchedule() {
+    return {
+        "profiles": [
+            {
+                "switchPoints": [
+                    {
+                        "startTimeMinutes": 0,
+                        "value": {
+                            "@type": "temperatureLevelSwitchPointValue",
+                            "temperatureLevel": "ECO"
+                        }
+                    },
+                    {
+                        "startTimeMinutes": 360,
+                        "value": {
+                            "@type": "temperatureLevelSwitchPointValue",
+                            "temperatureLevel": "COMFORT"
+                        }
+                    },
+                    {
+                        "startTimeMinutes": 1320,
+                        "value": {
+                            "@type": "temperatureLevelSwitchPointValue",
+                            "temperatureLevel": "ECO"
+                        }
+                    }
+                ],
+                "day": "MONDAY"
+            }
+        ]
+    };
+}
+
+
+function getHomeSchedule() {
+    return {
+        "profiles": [
+            {
+                "switchPoints": [
+                    {
+                        "startTimeMinutes": 0,
+                        "value": {
+                            "@type": "temperatureLevelSwitchPointValue",
+                            "temperatureLevel": "ECO"
+                        }
+                    },
+                    {
+                        "startTimeMinutes": 500,
+                        "value": {
+                            "@type": "temperatureLevelSwitchPointValue",
+                            "temperatureLevel": "COMFORT"
+                        }
+                    },
+                    {
+                        "startTimeMinutes": 1320,
+                        "value": {
+                            "@type": "temperatureLevelSwitchPointValue",
+                            "temperatureLevel": "ECO"
+                        }
+                    }
+                ],
+                "day": "MONDAY"
+            }
+        ]
+    };
+}
+
+on({id: "0_userdata.0.home", change: "any"}, (obj) => {
+    let schedule;
+    if (obj.state.val === true) {
+        schedule = getHomeSchedule();
+    } else {
+        schedule = getAwaySchedule();
+    }
+
+    setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.schedule", schedule);
+});
+```
+
+My tip. Configure the profile in the Bosch Smart Home App and then read out the values 
