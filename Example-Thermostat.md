@@ -9,7 +9,7 @@ This example will use the Bosch thermostat to show how these values can be handl
 In the picture below we see that our roomClimateControl for our living room has the value `schedule` of type `object`.
 ![schedule](https://github.com/holomekc/ioBroker.bshb/blob/master/wiki/images/examples/thermostat/schedule.png)
 
-In this example we use the ioBroker.javascript adapter to create our logic. There are also other adapters like Node-RED which are also possible.
+In this example we use the ioBroker.javascript adapter to create our logic. There are also other adapters like Node-RED which are also possible. If you are not familiar with JavaScript or programming at all I would actually recommend Node-RED.
 
 # Read object value
 The first step is that we first try to read the content from the schedule object. Therefore, we open the javascript adapter and create a new TypeScript script with the following content:
