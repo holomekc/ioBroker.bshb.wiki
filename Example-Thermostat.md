@@ -72,4 +72,23 @@ So we have a list (array) under the property "profiles", which in turn contains 
 
 In summary, we see that for each day of the week we have several points in time where at a certain minute of the day the temperature is switched between ECO and COMFORT.
 
+# Set object value
+Now we want to change the value of our schedule state. Therefore, we start with a small script which just listens to changes of a created userdata state with a boolean type.
+
+To create this state we simply select 0_userdata.0 in ioBrokers objects view and then click on the add (plus) button. The name in this example is "home" and as mentioned it should be of type boolean.
+
+Then we create a new script in which we want to listen to changes of this state and then print "home" or "not home" depending on the value.
+
+```TypeScript
+on({id: "0_userdata.0.home", change: "any"}, (obj) => {
+    if(obj.state.val === true) {
+        console.log("home");
+    } else {
+        console.log("not home");
+    }
+});
+```
+
+You can test this by changing the value in ioBrokers object view.
+
 
