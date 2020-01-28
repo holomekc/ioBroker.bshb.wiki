@@ -1,4 +1,4 @@
-When you work with ioBroker.bshb you will often see states of type "object". This has several reasons.
+When you work with ioBroker.bshb you will often see states of type `object`. This has several reasons.
 
 One reason is that the content of these objects is often not stable and would require dynamic creation of objects.
 
@@ -6,257 +6,70 @@ Secondly, the adapter treats all Bosch devices the same, so that for example no 
 
 This example will use the Bosch thermostat to show how these values can be handled.
 
+In the picture below we see that our roomClimateControl for our living room has the value `schedule` of type `object`.
+![schedule](https://github.com/holomekc/ioBroker.bshb/blob/master/wiki/images/examples/thermostat/schedule.png)
+
+In this example we use the ioBroker.javascript adapter to create our logic. There are also other adapters like Node-RED which are also possible.
+
+# Read object value
+The first step is that we first try to read the content from the schedule object. Therefore, we open the javascript adapter and create a new TypeScript script with the following content:
+```TypeScript
+const obj = getState('bshb.0.roomClimateControl_hz_2.RoomClimateControl.schedule');
+
+console.log(JSON.stringify(obj));
+```
+
+If you start the script now we get an unformatted JSON text as output. The best thing to do now is to use a tool to format the content and make it more readable. 
+
+Below is a small excerpt:
+
 ```json
-{
-   "type":"state",
-   "common":{
-      "name":"RCC.Wohnzimmer.RoomClimateControl.schedule",
-      "type":"object",
-      "role":"state",
-      "read":true,
-      "write":true
-   },
-   "native":{
-      "device":{
-         "@type":"device",
-         "rootDeviceId":"xx-xx-xx-xx-xx-xx",
-         "id":"roomClimateControl_hz_2",
-         "deviceServiceIds":[
-            "TemperatureLevelConfiguration",
-            "RoomClimateControl",
-            "TemperatureLevel"
-         ],
-         "manufacturer":"BOSCH",
-         "roomId":"hz_2",
-         "deviceModel":"ROOM_CLIMATE_CONTROL",
-         "serial":"roomClimateControl_hz_2",
-         "iconId":"icon_room_living_room_rcc",
-         "name":"-RoomClimateControl-",
-         "status":"AVAILABLE",
-         "childDeviceIds":[
-            "hdm:HomeMaticIP:xxxxxxxx"
-         ]
-      },
-      "deviceService":{
-         "@type":"DeviceServiceData",
-         "id":"RoomClimateControl",
-         "deviceId":"roomClimateControl_hz_2",
-         "state":{
-            "@type":"climateControlState",
-            "operationMode":"AUTOMATIC",
-            "setpointTemperature":20,
-            "setpointTemperatureForLevelEco":18,
-            "setpointTemperatureForLevelComfort":20,
-            "schedule":{
-               "profiles":[
-                  {
-                     "day":"MONDAY",
-                     "switchPoints":[
-                        {
-                           "startTimeMinutes":0,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":360,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"COMFORT"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":1320,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        }
-                     ]
-                  },
-                  {
-                     "day":"TUESDAY",
-                     "switchPoints":[
-                        {
-                           "startTimeMinutes":0,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":360,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"COMFORT"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":1320,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        }
-                     ]
-                  },
-                  {
-                     "day":"WEDNESDAY",
-                     "switchPoints":[
-                        {
-                           "startTimeMinutes":0,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":360,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"COMFORT"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":1320,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        }
-                     ]
-                  },
-                  {
-                     "day":"THURSDAY",
-                     "switchPoints":[
-                        {
-                           "startTimeMinutes":0,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":360,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"COMFORT"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":1320,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        }
-                     ]
-                  },
-                  {
-                     "day":"FRIDAY",
-                     "switchPoints":[
-                        {
-                           "startTimeMinutes":0,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":360,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"COMFORT"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":1320,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        }
-                     ]
-                  },
-                  {
-                     "day":"SATURDAY",
-                     "switchPoints":[
-                        {
-                           "startTimeMinutes":0,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":360,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"COMFORT"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":1320,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        }
-                     ]
-                  },
-                  {
-                     "day":"SUNDAY",
-                     "switchPoints":[
-                        {
-                           "startTimeMinutes":0,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":360,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"COMFORT"
-                           }
-                        },
-                        {
-                           "startTimeMinutes":1320,
-                           "value":{
-                              "@type":"temperatureLevelSwitchPointValue",
-                              "temperatureLevel":"ECO"
-                           }
-                        }
-                     ]
+{ 
+   "val":{ 
+      "profiles":[ 
+         { 
+            "switchPoints":[ 
+               { 
+                  "startTimeMinutes":0,
+                  "value":{ 
+                     "@type":"temperatureLevelSwitchPointValue",
+                     "temperatureLevel":"ECO"
                   }
-               ]
-            },
-            "ventilationMode":false,
-            "low":false,
-            "boostMode":false,
-            "summerMode":false,
-            "supportsBoostMode":true,
-            "showSetpointTemperature":false
+               },
+               { 
+                  "startTimeMinutes":360,
+                  "value":{ 
+                     "@type":"temperatureLevelSwitchPointValue",
+                     "temperatureLevel":"COMFORT"
+                  }
+               }
+            ],
+            "day":"MONDAY"
          },
-         "operations":[
-            "incrementSetpointTemperature",
-            "decrementSetpointTemperature"
-         ],
-         "path":"/devices/roomClimateControl_hz_2/services/RoomClimateControl"
-      },
-      "state":"schedule"
+         { 
+            "switchPoints":[ 
+               { 
+                  "startTimeMinutes":0,
+                  "value":{ 
+                     "@type":"temperatureLevelSwitchPointValue",
+                     "temperatureLevel":"ECO"
+                  }
+               }
+            ],
+            "day":"TUESDAY"
+         }
+      ]
    },
+   "ack":true,
+   "ts":1580220124954,
+   "q":0,
    "from":"system.adapter.bshb.0",
    "user":"system.user.admin",
-   "ts":1580059704393,
-   "_id":"bshb.0.roomClimateControl_hz_2.RoomClimateControl.schedule",
-   "acl":{
-      "object":1636,
-      "state":1636,
-      "owner":"system.user.admin",
-      "ownerGroup":"system.group.administrator"
-   }
+   "lc":1580220120244
 }
 ```
+So we have a list (array) under the property "profiles", which in turn contains objects. These objects always have the properties "switchPoints" and day. etc.
+
+In summary, we see that for each day of the week we have several points in time where at a certain minute of the day the temperature is switched between ECO and COMFORT.
+
+
