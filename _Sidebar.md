@@ -6,7 +6,7 @@
       <li><a href="https://github.com/holomekc/ioBroker.bshb/wiki/Adapter-configuration-before-0.1.0">&lt; 0.1.0</a></li>
     </ul>
   </li>
-  <li>Examples
+  <li><a href="https://github.com/holomekc/ioBroker.bshb/wiki/Examples">Examples</a>
      <ul>
       <li><a href="https://github.com/holomekc/ioBroker.bshb/wiki/Example---Thermostat">Thermostat</a></li>
     </ul>
