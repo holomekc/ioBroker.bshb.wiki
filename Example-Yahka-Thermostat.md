@@ -24,6 +24,14 @@ So far so good. Now we need a logic which cannot be written in Yahka directly. A
 ### Logic:
 There I created a TypeScript script which you can see below. In my example the name of the thermostat is "Thermostat"
 
+You can adjust the values in the script like debounce in case you want to prevent to quick changes via homekit ui. The logic starts in the three on functions at the bottom and the other functions are just to make the usage easier.
+
+functions:
+* debounce: helper function to prevent to fast changes
+* setValue: Sets TargetHeatingCoolingState and CurrentHeatingCoolingState with a short delay so that homekit is behaving the correct way. Called by onValueChanged.
+* onValueChanged: checks for boost and summer mode and decides which value to set via setValue function.
+* onHomekitChanged: Changes boost and summer mode depending on what was triggered in homekit
+
 ```TypeScript
 const debounce = (func, wait, immediate?) => {
 	var timeout;
