@@ -16,7 +16,7 @@ The additional states are necessary because the thermostat is a bit picky regard
 ![current-values](https://github.com/holomekc/ioBroker.bshb/blob/master/wiki/images/examples/yahka-thermostat/current-values.PNG)
 ![target-values](https://github.com/holomekc/ioBroker.bshb/blob/master/wiki/images/examples/yahka-thermostat/target-values.PNG)
 
-So far so good. We now need a logic which cannot be written in Yahka. At least I found no way to do that directly. I used [JavaScript Script Engine](https://github.com/ioBroker/ioBroker.javascript)
+So far so good. Now we need a logic which cannot be written in Yahka directly. At least I found no way to do that. I used [JavaScript Script Engine](https://github.com/ioBroker/ioBroker.javascript)
 
 ### Logic:
 There I created a TypeScript script which you can see below. In my example the name of the thermostat is "Thermostat"
