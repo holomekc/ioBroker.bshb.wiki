@@ -14,6 +14,7 @@ Further information regarding Yahka can be found [here](https://github.com/jensw
 The additional states are necessary because the thermostat is a bit picky regarding boostmode and summermode. You need to disable one value before the other can be activated. Furthermore, we have two states which we need to combine
 
 ### Configuration in Yahka:
+You need to change properties on the left side as well as InOut and some conversions.
 ![general-config](https://github.com/holomekc/ioBroker.bshb/blob/master/wiki/images/examples/yahka-thermostat/general-config.PNG)
 ![current-values](https://github.com/holomekc/ioBroker.bshb/blob/master/wiki/images/examples/yahka-thermostat/current-values.PNG)
 ![target-values](https://github.com/holomekc/ioBroker.bshb/blob/master/wiki/images/examples/yahka-thermostat/target-values.PNG)
