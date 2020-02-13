@@ -33,6 +33,11 @@ functions:
 * onHomekitChanged: Changes boost and summer mode depending on what was triggered in homekit. In this function you will see the important stuff mentioned above. You cannot set a value to true directly. You need to set the otherone to false before.
 
 ```TypeScript
+const STATE_BOOST = 'bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode';
+const STATE_SUMMER = 'bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode';
+const STATE_TARGET = '0_userdata.0.Bosch.Thermostat.TargetHeatingCoolingState';
+const STATE_CURRENT = '0_userdata.0.Bosch.Thermostat.CurrentHeatingCoolingState';
+
 const debounce = (func, wait, immediate?) => {
 	var timeout;
 	return function() {
@@ -49,16 +54,16 @@ const debounce = (func, wait, immediate?) => {
 };
 
 const setValue = (val) => {
-    setState("0_userdata.0.Bosch.Thermostat.TargetHeatingCoolingState", val, true);
+    setState(STATE_TARGET, val, true);
 
     setTimeout(() => {
-        setState("0_userdata.0.Bosch.Thermostat.CurrentHeatingCoolingState", val, true);
+        setState(STATE_CURRENT, val, true);
     }, 1000);
 };
 
 const onValueChanged = () => {
-    const boost = getState('bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode').val;
-    const summer = getState('bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode').val;
+    const boost = getState(STATE_BOOST).val;
+    const summer = getState(STATE_SUMMER).val;
 
     if(boost) {
         setValue(1);
@@ -70,25 +75,25 @@ const onValueChanged = () => {
 };
 
 const onHomekitChanged = () => {
-    const state = getState('0_userdata.0.Bosch.Thermostat.TargetHeatingCoolingState').val;
+    const state = getState(STATE_TARGET).val;
 
     if(state === 1) {
-        setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode", false);
+        setState(STATE_SUMMER, false);
         setTimeout(() => {
-            setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode", true);
+            setState(STATE_BOOST, true);
         }, 1000);
     } else if(state === 0) {
-        setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode", false);
+        setState(STATE_BOOST, false);
         setTimeout(() => {
-            setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode", true);
+            setState(STATE_SUMMER, true);
         }, 1000);
     } else {
-        setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode", false);
-        setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode", false);
+        setState(STATE_SUMMER, false);
+        setState(STATE_BOOST, false);
     }
 };
 
-on({id: "bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode", change: "any"},
+on({id: STATE_BOOST, change: "any"},
 function(obj) {
     if(obj.state.ack){
         // confirmed state from controller
@@ -98,7 +103,7 @@ function(obj) {
     }
 });
 
-on({id: "bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode", change: "any"},
+on({id: STATE_SUMMER, change: "any"},
 function(obj) {
     if(obj.state.ack){
         // confirmed state from controller
@@ -108,7 +113,7 @@ function(obj) {
     }
 });
 
-on({id: "0_userdata.0.Bosch.Thermostat.TargetHeatingCoolingState", change: "any"},
+on({id: STATE_TARGET, change: "any"},
 function(obj) {
     if(obj.state.ack){
         // confirmed state from our logic
@@ -118,6 +123,5 @@ function(obj) {
     }
 });
 
-```
 
-PS: I would recommend to define some constant variables at the top of the script so that you do not need to repeat the same ids all the time.
+```
