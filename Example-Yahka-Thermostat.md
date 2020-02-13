@@ -15,5 +15,92 @@ Configuration in Yahka:
 ![current-values](https://github.com/holomekc/ioBroker.bshb/blob/master/wiki/images/examples/yahka-thermostat/current-values.PNG)
 ![target-values](https://github.com/holomekc/ioBroker.bshb/blob/master/wiki/images/examples/yahka-thermostat/target-values.PNG)
 
-So far so good. We now need a logic which cannot be written in Yahka. At least I found no way to do that directly. I used ![JavaScript Script Enginge](https://github.com/ioBroker/ioBroker.javascript)
+So far so good. We now need a logic which cannot be written in Yahka. At least I found no way to do that directly. I used [JavaScript Script Engine](https://github.com/ioBroker/ioBroker.javascript)
 
+```TypeScript
+const debounce = (func, wait, immediate?) => {
+	var timeout;
+	return function() {
+		var context = this, args = arguments;
+		var later = function() {
+			timeout = null;
+			if (!immediate) func.apply(context, args);
+		};
+		var callNow = immediate && !timeout;
+		clearTimeout(timeout);
+		timeout = setTimeout(later, wait);
+		if (callNow) func.apply(context, args);
+	};
+};
+
+const setValue = (val) => {
+    setState("0_userdata.0.Bosch.Thermostat.TargetHeatingCoolingState", val, true);
+
+    setTimeout(() => {
+        setState("0_userdata.0.Bosch.Thermostat.CurrentHeatingCoolingState", val, true);
+    }, 1000);
+};
+
+const onValueChanged = () => {
+    const boost = getState('bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode').val;
+    const summer = getState('bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode').val;
+
+    if(boost) {
+        setValue(1);
+    } else if(summer) {
+        setValue(0);
+    } else {
+        setValue(3);
+    }
+};
+
+const onHomekitChanged = () => {
+    const state = getState('0_userdata.0.Bosch.Thermostat.TargetHeatingCoolingState').val;
+
+    if(state === 1) {
+        setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode", false);
+        setTimeout(() => {
+            setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode", true);
+        }, 1000);
+    } else if(state === 0) {
+        setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode", false);
+        setTimeout(() => {
+            setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode", true);
+        }, 1000);
+    } else {
+        setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode", false);
+        setState("bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode", false);
+    }
+};
+
+on({id: "bshb.0.roomClimateControl_hz_2.RoomClimateControl.boostMode", change: "any"},
+function(obj) {
+    if(obj.state.ack){
+        // confirmed state from controller
+        debounce(onValueChanged, 500)();
+    } else {
+        // state changed by command
+    }
+});
+
+on({id: "bshb.0.roomClimateControl_hz_2.RoomClimateControl.summerMode", change: "any"},
+function(obj) {
+    if(obj.state.ack){
+        // confirmed state from controller
+        debounce(onValueChanged, 500)();
+    } else {
+        // state changed by command
+    }
+});
+
+on({id: "0_userdata.0.Bosch.Thermostat.TargetHeatingCoolingState", change: "any"},
+function(obj) {
+    if(obj.state.ack){
+        // confirmed state from our logic
+    } else {
+        // state from homekit
+        debounce(onHomekitChanged, 500)();
+    }
+});
+
+```
