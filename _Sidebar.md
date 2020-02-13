@@ -9,6 +9,7 @@
   <li><a href="https://github.com/holomekc/ioBroker.bshb/wiki/Examples">Examples</a>
      <ul>
       <li><a href="https://github.com/holomekc/ioBroker.bshb/wiki/Example-Thermostat">Thermostat</a></li>
+      <li><a href="https://github.com/holomekc/ioBroker.bshb/wiki/Example-Yahka-Thermostat">Yahka Thermostat</a></li>
     </ul>
   </li>
 </ul>
