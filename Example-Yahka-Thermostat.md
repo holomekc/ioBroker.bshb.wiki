@@ -119,3 +119,5 @@ function(obj) {
 });
 
 ```
+
+PS: I would recommend to define some constant variables at the top of the script so that you do not need to repeat the same ids all the time.
