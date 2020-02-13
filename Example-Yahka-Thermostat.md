@@ -27,7 +27,7 @@ There I created a TypeScript script which you can see below. In my example the n
 You can adjust the values in the script like debounce in case you want to prevent to quick changes via homekit ui. The logic starts in the three on functions at the bottom and the other functions are just to make the usage easier.
 
 functions:
-* debounce: helper function to prevent to fast changes
+* debounce: helper function to prevent to fast changes. I copied the function from [here](https://davidwalsh.name/javascript-debounce-function) and to be honest I did not check how it works but it does so...
 * setValue: Sets TargetHeatingCoolingState and CurrentHeatingCoolingState with a short delay so that homekit is behaving the correct way. Called by onValueChanged.
 * onValueChanged: checks for boost and summer mode and decides which value to set via setValue function.
 * onHomekitChanged: Changes boost and summer mode depending on what was triggered in homekit
