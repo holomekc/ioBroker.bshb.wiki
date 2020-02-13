@@ -3,7 +3,9 @@ This example will show how an integration of a Bosch Thermostat to Yahka can loo
 Further information regarding Yahka can be found [here](https://github.com/jensweigele/ioBroker.yahka)
 
 ### How will the thermostat work?
-You will be able to set the current setpoinTemperature which will be valid until your profile changes the value again. Heating in Homekit will start boost mode of thermostat. Off will set summer mode of thermostat
+* You will be able to set the current setpointTemperature which will be valid until your profile changes the value again
+* Homekit heating: Start boost mode of thermostat
+* Off: will set summer mode of thermostat
 
 ### Precondition:
 * Create in 0_userdata.0 => Bosch.<ThermostatName>.CurrentHeatingCoolingState with type number
