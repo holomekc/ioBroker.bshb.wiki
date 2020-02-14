@@ -16,6 +16,7 @@ return 0;
 ```
 
 # ContactSensorState
+Description: I tried to use mapping in conversion but for some reason it was buggy. I do not know. Therefore, I did it here via a script. Normally mapping: OPEN => 1 and CLOSED => 0 should be fine as well
 State: bshb.0.hdm:HomeMaticIP:xxx.ShutterContact.value
 
 Conversion:
