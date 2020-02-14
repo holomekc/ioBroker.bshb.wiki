@@ -13,5 +13,5 @@
          }
       ]
    }
-
 ```
+a faults state is created by adapter in every device and it is pointing to entries. So it is always a list. An empty list when no entry is available.
