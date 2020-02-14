@@ -1,15 +1,15 @@
-This example will show how an integration of a Bosch Thermostat to Yahka can look like. The value used in this example may differ from yours. Also the name "Thermostat" in this example is maybe not the best one for your. Maybe something like: "Livingroom Thermostat" would be better for you. But this is an example so here we go...
+This example will show how an integration of a Bosch Thermostat to Yahka can look like. The values used in this example may differ from yours. Also the name "Thermostat" in this example is maybe not the best one for your. Maybe something like: "Livingroom Thermostat" would be better for you. But this is an example so here we go...
 
 Further information regarding Yahka can be found [here](https://github.com/jensweigele/ioBroker.yahka)
 
 ### How will the thermostat work?
 * You will be able to set the current setpointTemperature which will be valid until your profile changes the value again
 * Homekit heating: Start boost mode of thermostat
-* Off: will set summer mode of thermostat
+* Off: Set summer mode of thermostat
 
 ### Precondition:
-* Create in 0_userdata.0 => Bosch.<ThermostatName>.CurrentHeatingCoolingState with type number
-* Create in 0_userdata.0 => Bosch.<ThermostatName>.TargetHeatingCoolingState with type number
+* Create in 0_userdata.0 => Bosch.{ThermostatName}.CurrentHeatingCoolingState with type number
+* Create in 0_userdata.0 => Bosch.{ThermostatName}.TargetHeatingCoolingState with type number
 
 The additional states are necessary because the thermostat is a bit picky regarding boostmode and summermode. You need to disable one value before the other can be activated. Furthermore, we have two states which we need to combine
 
@@ -24,7 +24,7 @@ So far so good. Now we need a logic which cannot be written in Yahka directly. A
 ### Logic:
 There I created a TypeScript script which you can see below. In my example the name of the thermostat is "Thermostat"
 
-You can adjust the values in the script like debounce in case you want to prevent to quick changes via homekit ui. The logic starts in the three on functions at the bottom and the other functions are just to make the usage easier.
+You can adjust the values in the script like debounce in case you want to prevent to quick changes via homekit ui. The logic starts in the three "on(...)" functions at the bottom and the other functions are just to make the usage easier.
 
 functions:
 * debounce: helper function to prevent to fast changes. I copied the function from [here](https://davidwalsh.name/javascript-debounce-function) and to be honest I did not check how it works but it does so...
