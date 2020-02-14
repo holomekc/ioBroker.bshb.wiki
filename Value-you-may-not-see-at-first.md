@@ -1,5 +1,5 @@
 # Faults
-```json
+```JSON
 { 
    "path":"/devices/hdm:ZigBee:xxx/services/BatteryLevel",
    "@type":"DeviceServiceData",
