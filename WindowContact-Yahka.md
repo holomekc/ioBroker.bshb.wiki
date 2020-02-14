@@ -1,3 +1,5 @@
+# Service-Typ: ContactSensor
+
 # StatusLowBattery
 State: bshb.0.hdm:HomeMaticIP:xxx.BatteryLevel.faults
 
