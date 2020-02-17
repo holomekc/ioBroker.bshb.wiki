@@ -1,7 +1,5 @@
 This example will show how an integration of a Bosch Thermostat to Yahka can look like. The values used in this example may differ from yours. Also the name "Thermostat" in this example is maybe not the best one for your. Maybe something like: "Livingroom Thermostat" would be better for you. But this is an example so here we go...
 
-Further information regarding Yahka can be found [here](https://github.com/jensweigele/ioBroker.yahka)
-
 ### How will the thermostat work?
 * You will be able to set the current setpointTemperature which will be valid until your profile changes the value again
 * Homekit heating: Start boost mode of thermostat
