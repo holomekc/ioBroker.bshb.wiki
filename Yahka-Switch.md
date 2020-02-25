@@ -4,11 +4,22 @@ Switch
 # On
 State: bshb.0.hdm:HomeMaticIP:xxx.PowerSwitch.switchState
 
-# Conversion: To Homekit:
+# Conversion:
+Script 
+To Homekit:
+```JavaScript
+if(value === 'ON') {
+    return true;
+}else {
+    return false;
+}
+```
 
-Map
-
-ioBroker - Homekit
-
-* OFF - is simple value - false
-* ON - is simple value - true
+To iobroker 
+```JavaScript
+if(value){
+    return 'ON';
+} else {
+    return 'OFF';
+}
+```
