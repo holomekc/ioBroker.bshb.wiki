@@ -5,6 +5,8 @@ name of the group which will contain presence and lowBattery information of one 
 * MOTION_GROUP_NAME
 readable name in ioBroker for the group
 
+You only need to execute the script once!
+
 ```JavaScript
 const MOTION_GROUP = 'living_room_motion';
 const MOTION_GROUP_NAME = 'Living room motion sensor';
@@ -73,6 +75,8 @@ faults state of BatteryLevel of a bosch motion sensor
 name of the group which contains presence and lowBattery information of one motion sensor
 * DURATION
 time when presence will be reset to false. Time is in ms.
+
+This script needs to stay enabled because it basically maps the data from bosch in a format which is easier to understand for Yahka.
 
 ```JavaScript
 const BOSCH_MOTION = 'bshb.0.hdm:ZigBee:0000000000000000.LatestMotion.latestMotionDetected';
