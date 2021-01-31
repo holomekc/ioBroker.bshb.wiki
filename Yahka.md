@@ -7,4 +7,5 @@ Further information regarding Yahka can be found [here](https://github.com/jensw
   <li><a href="https://github.com/holomekc/ioBroker.bshb/wiki/Yahka-Thermostat">Thermostat</a></li>
   <li><a href="https://github.com/holomekc/ioBroker.bshb/wiki/Yahka-WindowContact">WindowContact</a></li>
   <li><a href="https://github.com/holomekc/ioBroker.bshb/wiki/Yahka-MotionSensor">MotionSensor</a></li>
+  <li><a href="https://github.com/holomekc/ioBroker.bshb/wiki/Yahka-Security-System">SecuritySystem</a></li>
 </ul>
