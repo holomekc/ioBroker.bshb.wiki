@@ -281,10 +281,10 @@ In the Home-App you should get a new device with an Alarm-Light-Icon like this.
 You can now control your Bosch SmartHome Security System via HomeKit.
 Right now the following actions in HomeKit perform the following actions in the Bosch Security System
 
-ZUHAUSE/HOME <-> SYSTEM_DISARMED
-ABWESEND/AWAY -> ARM fullProtection
-NACHT/NIGHT <-> ARM individualProtection
-AUS/OFF <-> SYSTEM_DISARMED
+* ZUHAUSE/HOME <-> SYSTEM_DISARMED
+* ABWESEND/AWAY <-> ARM fullProtection
+* NACHT/NIGHT <-> ARM individualProtection
+* AUS/OFF <-> SYSTEM_DISARMED
 
 If the System was disarmed by the Bosch SmartHome System the HomeKit App will show the State AUS/OFF. Therefore automations created by the Home-App will work (TRIGGERED, ACTIVATED and DEACTIVATED). 
 ![Bildschirmfoto 2021-01-29 um 16 50 03](https://user-images.githubusercontent.com/22854641/106296506-0d01e380-6252-11eb-8aa6-94920d0f947b.jpg)
